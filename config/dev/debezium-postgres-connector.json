@@ -1,0 +1,37 @@
+
+{
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "tasks.max": "1",
+
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.user": "fincore_cdc",
+    "database.password": "INJECTED_FROM_ENV",
+    "database.dbname": "fincore_dev",
+
+    "topic.prefix": "fincore",
+
+    "plugin.name": "pgoutput",
+
+    "slot.name": "fincore_slot",
+    "slot.drop.on.stop": "false",
+
+    "publication.name": "fincore_publication",
+    "publication.autocreate.mode": "disabled",
+
+    "schema.include.list": "banking,cards,lending,audit",
+
+    "table.include.list": "banking.customers,banking.accounts,banking.transactions,cards.credit_cards,cards.card_transactions,lending.loans,lending.loan_repayments,audit.source_audit",
+
+    "snapshot.mode": "initial",
+
+    "include.schema.changes": "false",
+    "tombstones.on.delete": "false",
+
+    "decimal.handling.mode": "string",
+    "time.precision.mode": "connect",
+
+    "provide.transaction.metadata": "true"
+  }
+}
