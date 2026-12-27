@@ -22,3 +22,10 @@ metastore_db/
 # Generated synthetic datasets
 data-generation/output/*
 !data-generation/output/.gitkeep
+
+# FinCore 360 - Generated Bronze data
+bronze/raw/**/*.jsonl
+
+# Phase 3 runtime state
+bronze/state/
+logs/*.log
