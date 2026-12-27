@@ -1,0 +1,58 @@
+{
+  "project": "FinCore 360",
+  "environment": "dev",
+  "spark": {
+    "application_name": "FinCore360-Bronze-to-Silver",
+    "master": "local[2]",
+    "driver_memory": "4g",
+    "shuffle_partitions": 4,
+    "timezone": "UTC"
+  },
+  "paths": {
+    "bronze_root": "bronze/raw/postgres",
+    "silver_root": "silver/data",
+    "current_state_root": "silver/current_state",
+    "quarantine_root": "silver/quarantine",
+    "checkpoint_root": "silver/checkpoints",
+    "log_root": "logs/phase4"
+},
+  "processing": {
+    "write_mode": "overwrite",
+    "deduplicate_by_event_id": true,
+    "preserve_delete_events": true
+  },
+  "source_tables": [
+    {
+      "schema": "banking",
+      "table": "customers"
+    },
+    {
+      "schema": "banking",
+      "table": "accounts"
+    },
+    {
+      "schema": "banking",
+      "table": "transactions"
+    },
+    {
+      "schema": "cards",
+      "table": "credit_cards"
+    },
+    {
+      "schema": "cards",
+      "table": "card_transactions"
+    },
+    {
+      "schema": "lending",
+      "table": "loans"
+    },
+    {
+      "schema": "lending",
+      "table": "loan_repayments"
+    },
+    {
+      "schema": "audit",
+      "table": "source_audit"
+    }
+  ]
+}

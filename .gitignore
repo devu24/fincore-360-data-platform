@@ -29,3 +29,24 @@ bronze/raw/**/*.jsonl
 # Phase 3 runtime state
 bronze/state/
 logs/*.log
+
+# =====================================
+# FINCORE 360 - PHASE 4 SILVER LAYER
+# =====================================
+
+# Generated Silver Delta tables
+silver/data/**/*
+!silver/data/**/.gitkeep
+
+# Quarantined runtime data
+silver/quarantine/*
+!silver/quarantine/.gitkeep
+
+# Spark checkpoints and state
+silver/checkpoints/*
+!silver/checkpoints/.gitkeep
+
+# Spark temporary files
+spark-warehouse/
+metastore_db/
+derby.log
